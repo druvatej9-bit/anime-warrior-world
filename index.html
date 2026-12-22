@@ -1,43 +1,98 @@
 
 <!DOCTYPE html>
- lang="en">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anime Warrior World</title>
-  <style>
-    body {
-      margin: 0;
-      background: #101426;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 60px 20px;
-    }
-    h1 {
-      color: #ffbd59;
-      font-size: 38px;
-    }
-    p {
-      color: #d8d8e8;
-      font-size: 18px;
-    }
-    button {
-      padding: 14px 28px;
-      background: #e94b65;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 17px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Warrior World</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080713;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+
+  background:
+    linear-gradient(
+      rgba(5,0,15,0.35),
+      rgba(5,0,15,0.8)
+    ),
+    url("anime-warrior-bg.png") center/cover no-repeat;
+}
+
+h1 {
+  color: #ff354d;
+  font-size: clamp(34px, 9vw, 65px);
+  text-shadow: 0 0 20px red;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 25px;
+  padding: 16px 30px;
+  border: 2px solid white;
+  border-radius: 30px;
+  background: #e91e45;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 25px;
+  color: #ffbd59;
+  background: #080713;
+}
+</style>
 </head>
+
 <body>
-  <h1>ANIME WARRIOR</h1>
-  <p>A new world. A new adventure.</p>
-  <p>Every warrior has a story.</p>
-  <button onclick="alert('Your adventure begins!')">
-    START ADVENTURE
-  </button>
+
+<section class="hero">
+
+<h1>ANIME WARRIOR WORLD</h1>
+
+<p>A new world. A new adventure.</p>
+
+<p>Every warrior has a story.</p>
+
+<button onclick="startAdventure()">
+START ADVENTURE
+</button>
+
+<p id="message"></p>
+
+</section>
+
+<footer>
+DREAM • FIGHT • WIN
+<br><br>
+Created by a Future Anime Creator | 2026
+</footer>
+
+<script>
+function startAdventure() {
+  document.getElementById("message").textContent =
+    "Your legendary journey begins!";
+}
+</script>
+
 </body>
 </html>

@@ -188,6 +188,36 @@ DREAM • FIGHT • WIN
 Anime Warrior World | 2026
 </footer>
 
+let xp = 0;
+let level = 1;
+let completed = [];
+
+function completeQuest(id) {
+
+  if (completed.includes(id)) {
+    document.getElementById("message").innerText =
+      "Quest already completed!";
+    return;
+  }
+
+  completed.push(id);
+  xp += 50;
+
+  if (xp >= 100) {
+    level++;
+    xp -= 100;
+  }
+
+  document.getElementById("xp").innerText =
+    "XP: " + xp + " / 100";
+
+  document.getElementById("level").innerText =
+    level;
+
+  document.getElementById("message").innerText =
+    "Quest completed! +50 XP. Keep going, warrior!";
+}
+
 <script>
 function choose(name, power, story) {
   document.getElementById("details").innerHTML =

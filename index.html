@@ -6,6 +6,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anime Warrior World</title>
 
+.game {
+  background: #191528;
+  border: 2px solid #ff405c;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 25px 12px;
+}
+
+.quest {
+  background: #292039;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+#xp {
+  color: #ffbd59;
+  font-size: 22px;
+  font-weight: bold;
+}
+
 <style>
 * { box-sizing: border-box; }
 
@@ -73,6 +94,40 @@ button {
   margin: 20px 12px;
   border-radius: 15px;
 }
+
+<section class="game">
+<h2>⚔️ ADVENTURE MODE</h2>
+
+<h3>Player Level: <span id="level">1</span></h3>
+
+<p id="xp">XP: 0 / 100</p>
+
+<div class="quest">
+<h3>🔥 Quest 1: Training Begins</h3>
+<p>Complete your first warrior training.</p>
+<button onclick="completeQuest(1)">
+COMPLETE QUEST
+</button>
+</div>
+
+<div class="quest">
+<h3>⚡ Quest 2: Power Awakening</h3>
+<p>Discover your warrior's hidden power.</p>
+<button onclick="completeQuest(2)">
+COMPLETE QUEST
+</button>
+</div>
+
+<div class="quest">
+<h3>❄️ Quest 3: Become a Legend</h3>
+<p>Complete your final training challenge.</p>
+<button onclick="completeQuest(3)">
+COMPLETE QUEST
+</button>
+</div>
+
+<p id="message">Your adventure awaits!</p>
+</section>
 
 footer {
   padding: 25px;

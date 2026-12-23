@@ -188,9 +188,13 @@ Anime Warrior World | 2026
 </footer>
 
 <script>
-let xp = 0;
-let level = 1;
-let completed = [];
+let savedGame = JSON.parse(
+  localStorage.getItem("animeWarriorSave") || "{}"
+);
+
+let xp = savedGame.xp || 0;
+let level = savedGame.level || 1;
+let completed = savedGame.completed || [];
 
 function completeQuest(id) {
   if (completed.includes(id)) {

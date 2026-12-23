@@ -7,409 +7,372 @@
 <title>Anime Warrior World</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090713;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
 }
-
-body {
-  margin: 0;
-  background: #090713;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+header{
+ padding:45px 15px;
+ background:linear-gradient(#170c35bb,#090713dd),
+ url("anime-warrior-bg.png") center/cover;
 }
-
-.hero {
-  min-height: 65vh;
-  padding: 60px 15px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background:
-    linear-gradient(#08071355,#080713dd),
-    url("anime-warrior-bg.png") center/cover;
+h1{color:#ffcf40;text-shadow:0 0 15px orange}
+section{
+ margin:18px auto;
+ padding:20px;
+ max-width:650px;
+ background:#19152b;
+ border:1px solid #49366f;
+ border-radius:15px;
 }
-
-h1 {
-  color: #ff405c;
-  font-size: 38px;
-  text-shadow: 0 0 15px red;
+button{
+ padding:12px 16px;
+ margin:6px;
+ border:0;
+ border-radius:9px;
+ background:#ffb52e;
+ color:#171020;
+ font-weight:bold;
+ cursor:pointer;
 }
-
-h2 {
-  color: #ffbd59;
+button:hover{background:#ffe18a}
+.character{
+ display:inline-block;
+ padding:13px;
+ margin:5px;
+ background:#302448;
+ border-radius:10px;
+ cursor:pointer;
 }
-
-p {
-  line-height: 1.6;
+.character.selected{border:2px solid #ffcf40}
+.bar{
+ height:18px;
+ background:#383344;
+ border-radius:20px;
+ overflow:hidden;
+ margin:8px 0;
 }
-
-button {
-  background: #e91e45;
-  color: white;
-  padding: 13px 22px;
-  border: 1px solid white;
-  border-radius: 25px;
-  font-size: 15px;
-  margin: 8px;
-  cursor: pointer;
+.fill{height:100%;width:100%;background:#35d879}
+.enemy-fill{background:#ff405c}
+.energy-fill{background:#38bfff}
+.evolution{
+ padding:15px;
+ margin:10px;
+ background:#302448;
+ border-radius:12px;
 }
-
-button:active {
-  transform: scale(0.96);
-}
-
-.characters {
-  padding: 30px 12px;
-}
-
-.card {
-  background: #191528;
-  border: 1px solid #71334b;
-  border-radius: 15px;
-  padding: 20px;
-  margin: 15px auto;
-  max-width: 350px;
-}
-
-.power {
-  color: #ffbd59;
-  font-weight: bold;
-}
-
-#details {
-  padding: 25px;
-  background: #21132a;
-  margin: 20px 12px;
-  border-radius: 15px;
-}
-
-.game, .battle {
-  background: #191528;
-  border: 2px solid #ff405c;
-  border-radius: 18px;
-  padding: 22px;
-  margin: 25px 12px;
-}
-
-.quest {
-  background: #292039;
-  padding: 15px;
-  border-radius: 12px;
-  margin: 12px 0;
-}
-
-#xp {
-  color: #ffbd59;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-.health {
-  background: #444;
-  height: 18px;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 10px 0;
-}
-
-.health-fill {
-  height: 100%;
-  width: 100%;
-  background: #35d477;
-  transition: width 0.3s;
-}
-
-.enemy-fill {
-  background: #ff405c;
-}
-
-footer {
-  padding: 25px;
-  color: #ffbd59;
-}
+#evolutionTitle{color:#ffcf40}
+.small{color:#c8c1dc}
 </style>
 </head>
 
 <body>
 
-<section class="hero">
-<h1>ANIME WARRIOR WORLD</h1>
-<p>A new world. A new adventure.</p>
-<p>Choose your destiny, warrior.</p>
+<header>
+<h1>⚔️ ANIME WARRIOR WORLD ⚔️</h1>
+<p>Enter a world of legendary warriors!</p>
+</header>
+
+<section>
+<h2>🏆 Warrior Profile</h2>
+<p>Level: <span id="level">1</span></p>
+<p>XP: <span id="xp">0</span> / 100</p>
+<p>Completed Quests: <span id="quests">0</span></p>
 </section>
 
-<section class="characters">
+<section>
+<h2>🔥 Choose Your Warrior</h2>
 
-<h2>CHOOSE YOUR WARRIOR</h2>
-
-<div class="card">
-<h2>🔥 AKIRA</h2>
-<p class="power">Fire Master</p>
-<p>A brave warrior who controls flames.</p>
-<button onclick="choose('Akira','Fire Master','Controls powerful flames and protects his friends.')">
-SELECT AKIRA
-</button>
+<div class="character" id="Akira" onclick="choose('Akira')">
+🔥 Akira<br>Fire Master
 </div>
 
-<div class="card">
-<h2>⚡ RAIDEN</h2>
-<p class="power">Lightning Master</p>
-<p>A fast warrior with electric powers.</p>
-<button onclick="choose('Raiden','Lightning Master','Uses lightning energy and incredible speed.')">
-SELECT RAIDEN
-</button>
+<div class="character" id="Raiden" onclick="choose('Raiden')">
+⚡ Raiden<br>Lightning Master
 </div>
 
-<div class="card">
-<h2>❄️ KAITO</h2>
-<p class="power">Ice Master</p>
-<p>A calm warrior who controls ice.</p>
-<button onclick="choose('Kaito','Ice Master','Creates ice shields and controls frozen energy.')">
-SELECT KAITO
-</button>
+<div class="character" id="Kaito" onclick="choose('Kaito')">
+❄️ Kaito<br>Ice Master
 </div>
 
-<div id="details">
-<h2>Your Warrior</h2>
-<p>Select a character to discover their abilities.</p>
-</div>
-
+<p id="characterInfo">Choose your warrior!</p>
 </section>
 
-<section class="game">
-<h2>⚔️ ADVENTURE MODE</h2>
+<section>
+<h2>🌟 Warrior Evolution</h2>
 
-<h3>Player Level: <span id="level">1</span></h3>
-<p id="xp">XP: 0 / 100</p>
-
-<div class="quest">
-<h3>🔥 Quest 1: Training Begins</h3>
-<p>Complete your first warrior training.</p>
-<button onclick="completeQuest(1)">COMPLETE QUEST</button>
+<div class="evolution">
+<h3 id="evolutionTitle">Stage 1: Beginner Warrior</h3>
+<p id="evolutionDescription">Your journey has just begun.</p>
+<h2 id="evolutionEmoji">⚔️</h2>
+<p>Reach higher levels to evolve your warrior!</p>
 </div>
 
-<div class="quest">
-<h3>⚡ Quest 2: Power Awakening</h3>
-<p>Discover your warrior's hidden power.</p>
-<button onclick="completeQuest(2)">COMPLETE QUEST</button>
-</div>
-
-<div class="quest">
-<h3>❄️ Quest 3: Become a Legend</h3>
-<p>Complete your final training challenge.</p>
-<button onclick="completeQuest(3)">COMPLETE QUEST</button>
-</div>
-
-<p id="message">Your adventure awaits!</p>
+<button onclick="checkEvolution()">Check Evolution</button>
+<p id="evolutionMessage"></p>
 </section>
 
-<!-- BATTLE ARENA -->
+<section>
+<h2>🗺️ Adventure Mode</h2>
+<button onclick="completeQuest(1)">Mission 1: Training Begins</button>
+<button onclick="completeQuest(2)">Mission 2: Power Awakening</button>
+<button onclick="completeQuest(3)">Mission 3: Become a Legend</button>
+<p id="questMessage">Complete missions to earn XP!</p>
+</section>
 
-<section class="battle">
+<section>
+<h2>⚔️ Battle Arena</h2>
 
-<h2>⚔️ BATTLE ARENA</h2>
-<p>Challenge the Shadow Monster!</p>
-
-<h3>🧑 Your Health</h3>
+<h3>👤 Your Health</h3>
+<div class="bar"><div class="fill" id="playerBar"></div></div>
 <p id="playerHealthText">100 / 100</p>
-<div class="health">
-<div class="health-fill" id="playerBar"></div>
-</div>
 
-<h3>👾 Shadow Monster</h3>
+<h3>👹 Shadow Monster</h3>
+<div class="bar"><div class="fill enemy-fill" id="enemyBar"></div></div>
 <p id="enemyHealthText">100 / 100</p>
-<div class="health">
-<div class="health-fill enemy-fill" id="enemyBar"></div>
-</div>
 
-<button onclick="attack()">⚔️ ATTACK</button>
-<button onclick="defend()">🛡️ DEFEND</button>
+<h3>⚡ Energy</h3>
+<div class="bar"><div class="fill energy-fill" id="energyBar"></div></div>
+<p id="energyText">100 / 100</p>
 
-<p id="battleMessage">Your battle begins here!</p>
+<button onclick="attack()">⚔️ Attack</button>
+<button onclick="defend()">🛡️ Defend</button>
+<button onclick="useSpecialPower()">✨ Special Power</button>
 
+<p id="battleMessage">Choose your warrior and begin!</p>
+<p id="powerMessage"></p>
+<button onclick="restartBattle()">🔄 Restart Battle</button>
 </section>
 
-<footer>
-DREAM • FIGHT • WIN
-<br><br>
-Anime Warrior World | 2026
-</footer>
+<section>
+<h2>💾 Game Progress</h2>
+<p class="small">Your progress is automatically saved on this device.</p>
+<button onclick="resetGame()">Reset Entire Game</button>
+</section>
 
 <script>
+let savedGame=JSON.parse(localStorage.getItem("animeWarriorSave"))||{};
 
-// LOAD SAVED GAME
+let level=savedGame.level||1;
+let xp=savedGame.xp||0;
+let completedQuests=savedGame.completedQuests||[];
+let playerHealth=savedGame.playerHealth??100;
+let enemyHealth=savedGame.enemyHealth??100;
+let battleWon=savedGame.battleWon||false;
+let selectedWarrior=savedGame.selectedWarrior||"";
+let energy=savedGame.energy??100;
 
-let savedGame = JSON.parse(
-  localStorage.getItem("animeWarriorSave") || "{}"
-);
+const warriorPowers={
+ Akira:"🔥 Fire Dragon",
+ Raiden:"⚡ Thunder Strike",
+ Kaito:"❄️ Ice Storm"
+};
 
-let xp = savedGame.xp || 0;
-let level = savedGame.level || 1;
-let completed = savedGame.completed || [];
-
-let playerHealth = savedGame.playerHealth ?? 100;
-let enemyHealth = savedGame.enemyHealth ?? 100;
-let battleWon = savedGame.battleWon || false;
-
-
-// SAVE GAME
-
-function saveGame() {
-  localStorage.setItem("animeWarriorSave",
-    JSON.stringify({
-      xp: xp,
-      level: level,
-      completed: completed,
-      playerHealth: playerHealth,
-      enemyHealth: enemyHealth,
-      battleWon: battleWon
-    })
-  );
+function saveGame(){
+ localStorage.setItem("animeWarriorSave",JSON.stringify({
+  level,xp,completedQuests,playerHealth,
+  enemyHealth,battleWon,selectedWarrior,energy
+ }));
 }
 
+function updateStats(){
+ document.getElementById("level").innerText=level;
+ document.getElementById("xp").innerText=xp;
+ document.getElementById("quests").innerText=completedQuests.length;
 
-// UPDATE DISPLAY
+ document.getElementById("playerBar").style.width=playerHealth+"%";
+ document.getElementById("enemyBar").style.width=enemyHealth+"%";
+ document.getElementById("energyBar").style.width=energy+"%";
 
-function updateStats() {
-  document.getElementById("xp").innerText =
-    "XP: " + xp + " / 100";
+ document.getElementById("playerHealthText").innerText=playerHealth+" / 100";
+ document.getElementById("enemyHealthText").innerText=enemyHealth+" / 100";
+ document.getElementById("energyText").innerText=energy+" / 100";
 
-  document.getElementById("level").innerText = level;
-
-  document.getElementById("playerHealthText").innerText =
-    playerHealth + " / 100";
-
-  document.getElementById("enemyHealthText").innerText =
-    enemyHealth + " / 100";
-
-  document.getElementById("playerBar").style.width =
-    playerHealth + "%";
-
-  document.getElementById("enemyBar").style.width =
-    enemyHealth + "%";
+ updateEvolutionDisplay();
+ saveGame();
 }
 
-
-// ADD XP
-
-function addXP(amount) {
-  xp += amount;
-
-  while (xp >= 100) {
-    level++;
-    xp -= 100;
-  }
+function addXP(amount){
+ xp+=amount;
+ while(xp>=100){
+  xp-=100;
+  level++;
+  document.getElementById("evolutionMessage").innerText=
+   "🎉 LEVEL UP! You reached level "+level+"!";
+ }
 }
 
+function choose(name){
+ selectedWarrior=name;
 
-// COMPLETE QUEST
+ document.getElementById("characterInfo").innerText=
+ name+" selected! Special power: "+warriorPowers[name];
 
-function completeQuest(id) {
+ ["Akira","Raiden","Kaito"].forEach(n=>{
+  document.getElementById(n).classList.toggle("selected",n===name);
+ });
 
-  if (completed.includes(id)) {
-    document.getElementById("message").innerText =
-      "Quest already completed!";
-    return;
-  }
+ saveGame();
+ updateEvolutionDisplay();
+}
 
-  completed.push(id);
+function completeQuest(number){
+ if(completedQuests.includes(number)){
+  document.getElementById("questMessage").innerText="Mission already completed!";
+  return;
+ }
 
+ completedQuests.push(number);
+ addXP(50);
+
+ document.getElementById("questMessage").innerText=
+ "Mission "+number+" completed! +50 XP";
+
+ updateStats();
+}
+
+function attack(){
+ if(battleWon||playerHealth<=0||enemyHealth<=0)return;
+
+ enemyHealth=Math.max(0,enemyHealth-25);
+ energy=Math.min(100,energy+20);
+
+ if(enemyHealth===0){
+  battleWon=true;
   addXP(50);
+  document.getElementById("battleMessage").innerText=
+   "🏆 Victory! You defeated the Shadow Monster!";
+ }else{
+  playerHealth=Math.max(0,playerHealth-15);
+  document.getElementById("battleMessage").innerText=
+   "You attacked! The monster counterattacked.";
 
-  document.getElementById("message").innerText =
-    "Quest completed! +50 XP. Keep going, warrior!";
+  if(playerHealth===0){
+   document.getElementById("battleMessage").innerText=
+    "Battle over! Restart to try again.";
+  }
+ }
 
-  updateStats();
-  saveGame();
+ updateStats();
 }
 
+function defend(){
+ if(battleWon||playerHealth<=0||enemyHealth<=0)return;
 
-// SELECT WARRIOR
+ playerHealth=Math.max(0,playerHealth-5);
 
-function choose(name, power, story) {
+ document.getElementById("battleMessage").innerText=
+  "🛡️ You defended! Reduced damage received.";
 
-  document.getElementById("details").innerHTML =
-    "<h2>" + name + "</h2>" +
-    "<p class='power'>" + power + "</p>" +
-    "<p>" + story + "</p>" +
-    "<h3>Your adventure begins!</h3>";
+ if(playerHealth===0){
+  document.getElementById("battleMessage").innerText=
+   "Battle over! Restart to try again.";
+ }
+
+ updateStats();
 }
 
+function useSpecialPower(){
+ if(!selectedWarrior){
+  document.getElementById("powerMessage").innerText=
+   "Choose a warrior first!";
+  return;
+ }
 
-// ATTACK
+ if(battleWon||playerHealth<=0||enemyHealth<=0)return;
 
-function attack() {
+ if(energy<100){
+  document.getElementById("powerMessage").innerText=
+   "Not enough energy! Attack to recharge.";
+  return;
+ }
 
-  if (battleWon || playerHealth <= 0) {
-    return;
-  }
+ energy=0;
+ enemyHealth=Math.max(0,enemyHealth-50);
 
-  enemyHealth = Math.max(0, enemyHealth - 25);
+ document.getElementById("powerMessage").innerText=
+  warriorPowers[selectedWarrior]+" activated! 50 damage!";
 
-  if (enemyHealth === 0) {
-    battleWon = true;
-    addXP(50);
+ if(enemyHealth===0){
+  battleWon=true;
+  addXP(50);
+  document.getElementById("battleMessage").innerText=
+   "🏆 Victory! Your special power defeated the monster!";
+ }else{
+  document.getElementById("battleMessage").innerText=
+   "Special power activated!";
+ }
 
-    document.getElementById("battleMessage").innerText =
-      "🏆 VICTORY! You defeated the Shadow Monster! +50 XP";
-
-    updateStats();
-    saveGame();
-    return;
-  }
-
-  playerHealth = Math.max(0, playerHealth - 15);
-
-  if (playerHealth === 0) {
-    document.getElementById("battleMessage").innerText =
-      "Your warrior needs more training. Battle over!";
-  } else {
-    document.getElementById("battleMessage").innerText =
-      "Great attack! The Shadow Monster counterattacked.";
-  }
-
-  updateStats();
-  saveGame();
+ updateStats();
 }
 
+function restartBattle(){
+ playerHealth=100;
+ enemyHealth=100;
+ energy=100;
+ battleWon=false;
 
-// DEFEND
+ document.getElementById("battleMessage").innerText=
+  "A new battle begins!";
+ document.getElementById("powerMessage").innerText="";
 
-function defend() {
-
-  if (battleWon || playerHealth <= 0) {
-    return;
-  }
-
-  playerHealth = Math.max(0, playerHealth - 5);
-
-  if (playerHealth === 0) {
-    document.getElementById("battleMessage").innerText =
-      "Your warrior needs more training. Battle over!";
-  } else {
-    document.getElementById("battleMessage").innerText =
-      "🛡️ Defence successful! You reduced the damage.";
-  }
-
-  updateStats();
-  saveGame();
+ updateStats();
 }
 
+function updateEvolutionDisplay(){
+ let stage,title,description,emoji;
 
-// LOAD SAVED DISPLAY
+ if(level>=10){
+  stage=3;
+  title="Stage 3: LEGENDARY WARRIOR";
+  description="You have reached the ultimate warrior stage!";
+  emoji="👑🔥⚡";
+ }else if(level>=5){
+  stage=2;
+  title="Stage 2: ELITE WARRIOR";
+  description="Your power has awakened! You are becoming stronger.";
+  emoji="🌟⚔️";
+ }else{
+  stage=1;
+  title="Stage 1: BEGINNER WARRIOR";
+  description="Train hard and earn XP to evolve!";
+  emoji="⚔️";
+ }
+
+ document.getElementById("evolutionTitle").innerText=title;
+ document.getElementById("evolutionDescription").innerText=description;
+ document.getElementById("evolutionEmoji").innerText=emoji;
+}
+
+function checkEvolution(){
+ if(level>=10){
+  document.getElementById("evolutionMessage").innerText=
+   "👑 Ultimate Evolution achieved! You are a Legendary Warrior!";
+ }else if(level>=5){
+  document.getElementById("evolutionMessage").innerText=
+   "🌟 Elite Evolution achieved! Keep training for Level 10!";
+ }else{
+  document.getElementById("evolutionMessage").innerText=
+   "Keep earning XP! Reach Level 5 for your next evolution.";
+ }
+}
+
+function resetGame(){
+ if(confirm("Reset all game progress?")){
+  localStorage.removeItem("animeWarriorSave");
+  location.reload();
+ }
+}
+
+if(selectedWarrior){
+ choose(selectedWarrior);
+}
 
 updateStats();
-
-if (battleWon) {
-  document.getElementById("battleMessage").innerText =
-    "🏆 You already defeated the Shadow Monster!";
-} else if (playerHealth <= 0) {
-  document.getElementById("battleMessage").innerText =
-    "Your warrior needs more training. Battle over!";
-}
-
 </script>
 
 </body>

@@ -6,9 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anime Warrior World</title>
 
-
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -36,9 +37,13 @@ h1 {
   text-shadow: 0 0 15px red;
 }
 
-h2 { color: #ffbd59; }
+h2 {
+  color: #ffbd59;
+}
 
-p { line-height: 1.6; }
+p {
+  line-height: 1.6;
+}
 
 button {
   background: #e91e45;
@@ -75,44 +80,6 @@ button {
   border-radius: 15px;
 }
 
-<section class="game">
-<h2>⚔️ ADVENTURE MODE</h2>
-
-<h3>Player Level: <span id="level">1</span></h3>
-
-<p id="xp">XP: 0 / 100</p>
-
-<div class="quest">
-<h3>🔥 Quest 1: Training Begins</h3>
-<p>Complete your first warrior training.</p>
-<button onclick="completeQuest(1)">
-COMPLETE QUEST
-</button>
-</div>
-
-<div class="quest">
-<h3>⚡ Quest 2: Power Awakening</h3>
-<p>Discover your warrior's hidden power.</p>
-<button onclick="completeQuest(2)">
-COMPLETE QUEST
-</button>
-</div>
-
-<div class="quest">
-<h3>❄️ Quest 3: Become a Legend</h3>
-<p>Complete your final training challenge.</p>
-<button onclick="completeQuest(3)">
-COMPLETE QUEST
-</button>
-</div>
-
-<p id="message">Your adventure awaits!</p>
-</section>
-
-footer {
-  padding: 25px;
-  color: #ffbd59;
-}
 .game {
   background: #191528;
   border: 2px solid #ff405c;
@@ -132,6 +99,11 @@ footer {
   color: #ffbd59;
   font-size: 22px;
   font-weight: bold;
+}
+
+footer {
+  padding: 25px;
+  color: #ffbd59;
 }
 </style>
 </head>
@@ -182,6 +154,33 @@ SELECT KAITO
 
 </section>
 
+<section class="game">
+<h2>⚔️ ADVENTURE MODE</h2>
+
+<h3>Player Level: <span id="level">1</span></h3>
+<p id="xp">XP: 0 / 100</p>
+
+<div class="quest">
+<h3>🔥 Quest 1: Training Begins</h3>
+<p>Complete your first warrior training.</p>
+<button onclick="completeQuest(1)">COMPLETE QUEST</button>
+</div>
+
+<div class="quest">
+<h3>⚡ Quest 2: Power Awakening</h3>
+<p>Discover your warrior's hidden power.</p>
+<button onclick="completeQuest(2)">COMPLETE QUEST</button>
+</div>
+
+<div class="quest">
+<h3>❄️ Quest 3: Become a Legend</h3>
+<p>Complete your final training challenge.</p>
+<button onclick="completeQuest(3)">COMPLETE QUEST</button>
+</div>
+
+<p id="message">Your adventure awaits!</p>
+</section>
+
 <footer>
 DREAM • FIGHT • WIN
 <br><br>
@@ -194,7 +193,6 @@ let level = 1;
 let completed = [];
 
 function completeQuest(id) {
-
   if (completed.includes(id)) {
     document.getElementById("message").innerText =
       "Quest already completed!";
@@ -212,8 +210,7 @@ function completeQuest(id) {
   document.getElementById("xp").innerText =
     "XP: " + xp + " / 100";
 
-  document.getElementById("level").innerText =
-    level;
+  document.getElementById("level").innerText = level;
 
   document.getElementById("message").innerText =
     "Quest completed! +50 XP. Keep going, warrior!";

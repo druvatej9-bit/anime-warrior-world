@@ -53,6 +53,11 @@ button {
   border-radius: 25px;
   font-size: 15px;
   margin: 8px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.96);
 }
 
 .characters {
@@ -80,7 +85,7 @@ button {
   border-radius: 15px;
 }
 
-.game {
+.game, .battle {
   background: #191528;
   border: 2px solid #ff405c;
   border-radius: 18px;
@@ -99,6 +104,25 @@ button {
   color: #ffbd59;
   font-size: 22px;
   font-weight: bold;
+}
+
+.health {
+  background: #444;
+  height: 18px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.health-fill {
+  height: 100%;
+  width: 100%;
+  background: #35d477;
+  transition: width 0.3s;
+}
+
+.enemy-fill {
+  background: #ff405c;
 }
 
 footer {
@@ -181,6 +205,32 @@ SELECT KAITO
 <p id="message">Your adventure awaits!</p>
 </section>
 
+<!-- BATTLE ARENA -->
+
+<section class="battle">
+
+<h2>⚔️ BATTLE ARENA</h2>
+<p>Challenge the Shadow Monster!</p>
+
+<h3>🧑 Your Health</h3>
+<p id="playerHealthText">100 / 100</p>
+<div class="health">
+<div class="health-fill" id="playerBar"></div>
+</div>
+
+<h3>👾 Shadow Monster</h3>
+<p id="enemyHealthText">100 / 100</p>
+<div class="health">
+<div class="health-fill enemy-fill" id="enemyBar"></div>
+</div>
+
+<button onclick="attack()">⚔️ ATTACK</button>
+<button onclick="defend()">🛡️ DEFEND</button>
+
+<p id="battleMessage">Your battle begins here!</p>
+
+</section>
+
 <footer>
 DREAM • FIGHT • WIN
 <br><br>
@@ -188,6 +238,9 @@ Anime Warrior World | 2026
 </footer>
 
 <script>
+
+// LOAD SAVED GAME
+
 let savedGame = JSON.parse(
   localStorage.getItem("animeWarriorSave") || "{}"
 );
@@ -196,7 +249,65 @@ let xp = savedGame.xp || 0;
 let level = savedGame.level || 1;
 let completed = savedGame.completed || [];
 
+let playerHealth = savedGame.playerHealth ?? 100;
+let enemyHealth = savedGame.enemyHealth ?? 100;
+let battleWon = savedGame.battleWon || false;
+
+
+// SAVE GAME
+
+function saveGame() {
+  localStorage.setItem("animeWarriorSave",
+    JSON.stringify({
+      xp: xp,
+      level: level,
+      completed: completed,
+      playerHealth: playerHealth,
+      enemyHealth: enemyHealth,
+      battleWon: battleWon
+    })
+  );
+}
+
+
+// UPDATE DISPLAY
+
+function updateStats() {
+  document.getElementById("xp").innerText =
+    "XP: " + xp + " / 100";
+
+  document.getElementById("level").innerText = level;
+
+  document.getElementById("playerHealthText").innerText =
+    playerHealth + " / 100";
+
+  document.getElementById("enemyHealthText").innerText =
+    enemyHealth + " / 100";
+
+  document.getElementById("playerBar").style.width =
+    playerHealth + "%";
+
+  document.getElementById("enemyBar").style.width =
+    enemyHealth + "%";
+}
+
+
+// ADD XP
+
+function addXP(amount) {
+  xp += amount;
+
+  while (xp >= 100) {
+    level++;
+    xp -= 100;
+  }
+}
+
+
+// COMPLETE QUEST
+
 function completeQuest(id) {
+
   if (completed.includes(id)) {
     document.getElementById("message").innerText =
       "Quest already completed!";
@@ -204,29 +315,101 @@ function completeQuest(id) {
   }
 
   completed.push(id);
-  xp += 50;
 
-  if (xp >= 100) {
-    level++;
-    xp -= 100;
-  }
-
-  document.getElementById("xp").innerText =
-    "XP: " + xp + " / 100";
-
-  document.getElementById("level").innerText = level;
+  addXP(50);
 
   document.getElementById("message").innerText =
     "Quest completed! +50 XP. Keep going, warrior!";
+
+  updateStats();
+  saveGame();
 }
 
+
+// SELECT WARRIOR
+
 function choose(name, power, story) {
+
   document.getElementById("details").innerHTML =
     "<h2>" + name + "</h2>" +
     "<p class='power'>" + power + "</p>" +
     "<p>" + story + "</p>" +
     "<h3>Your adventure begins!</h3>";
 }
+
+
+// ATTACK
+
+function attack() {
+
+  if (battleWon || playerHealth <= 0) {
+    return;
+  }
+
+  enemyHealth = Math.max(0, enemyHealth - 25);
+
+  if (enemyHealth === 0) {
+    battleWon = true;
+    addXP(50);
+
+    document.getElementById("battleMessage").innerText =
+      "🏆 VICTORY! You defeated the Shadow Monster! +50 XP";
+
+    updateStats();
+    saveGame();
+    return;
+  }
+
+  playerHealth = Math.max(0, playerHealth - 15);
+
+  if (playerHealth === 0) {
+    document.getElementById("battleMessage").innerText =
+      "Your warrior needs more training. Battle over!";
+  } else {
+    document.getElementById("battleMessage").innerText =
+      "Great attack! The Shadow Monster counterattacked.";
+  }
+
+  updateStats();
+  saveGame();
+}
+
+
+// DEFEND
+
+function defend() {
+
+  if (battleWon || playerHealth <= 0) {
+    return;
+  }
+
+  playerHealth = Math.max(0, playerHealth - 5);
+
+  if (playerHealth === 0) {
+    document.getElementById("battleMessage").innerText =
+      "Your warrior needs more training. Battle over!";
+  } else {
+    document.getElementById("battleMessage").innerText =
+      "🛡️ Defence successful! You reduced the damage.";
+  }
+
+  updateStats();
+  saveGame();
+}
+
+
+// LOAD SAVED DISPLAY
+
+updateStats();
+
+if (battleWon) {
+  document.getElementById("battleMessage").innerText =
+    "🏆 You already defeated the Shadow Monster!";
+} else if (playerHealth <= 0) {
+  document.getElementById("battleMessage").innerText =
+    "Your warrior needs more training. Battle over!";
+}
+
 </script>
 
 </body>
